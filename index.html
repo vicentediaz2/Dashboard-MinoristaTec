@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Negocios</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>Minorista<span>Tec</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#" data-target="section-resumen">Resumen</a></li>
+                <li><a href="#" data-target="section-productos">Productos</a></li>
+                <li><a href="#" data-target="section-geografia">Geografía</a></li>
+                <li><a href="#">Configuración</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="section-resumen" class="dashboard-section">
+                <header>
+                    <h1>Resumen</h1>
+                    <p>¡Bienvenido de nuevo! Así va tu negocio.</p>
+                </header>
+
+                <!-- Key Metrics Cards -->
+                <section class="kpi-cards" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-icon revenue-icon" style="font-size: 1.5rem;">💰</div>
+                        <div class="card-info">
+                            <h3>Ingresos Totales</h3>
+                            <p id="total-revenue-value">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon conversion-icon" style="font-size: 1.5rem;">📈</div>
+                        <div class="card-info">
+                            <h3>Cantidad de Ventas</h3>
+                            <p id="total-amount-value">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon users-icon" style="font-size: 1.5rem;">👥</div>
+                        <div class="card-info">
+                            <h3>Usuarios Activos</h3>
+                            <p id="active-users-value">0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section -->
+                <section class="charts-container">
+                    <div class="chart-card line-chart-card">
+                        <h3>📊 Historial de Ventas Mensuales</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card doughnut-chart-card">
+                        <h3>👤 Mejor Vendedor</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Products Section -->
+            <div id="section-productos" class="dashboard-section" style="display: none;">
+                <header>
+                    <h1>Productos</h1>
+                    <p>Análisis de rendimiento de inventario y proveedores.</p>
+                </header>
+
+                <section class="kpi-cards" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-icon revenue-icon" style="font-size: 1.5rem;">📦</div>
+                        <div class="card-info">
+                            <h3>Categoría Más Vendida</h3>
+                            <p id="top-category-value">Cargando...</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon users-icon" style="font-size: 1.5rem;">🏢</div>
+                        <div class="card-info">
+                            <h3>Proveedor Más Vendido</h3>
+                            <p id="top-supplier-value">Cargando...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="charts-container">
+                    <div class="chart-card">
+                        <h3>🏆 Top 5 Productos Más Vendidos</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="topProductsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>⚠️ Top 5 Productos de Menor Venta</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="bottomProductsChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Geography Section -->
+            <div id="section-geografia" class="dashboard-section" style="display: none;">
+                <header>
+                    <h1>Geografía</h1>
+                    <p>Análisis de ventas por ubicación.</p>
+                </header>
+
+                <section class="kpi-cards" style="margin-bottom: 2rem;">
+                    <div class="card">
+                        <div class="card-icon revenue-icon" style="font-size: 1.5rem;">🚀</div>
+                        <div class="card-info">
+                            <h3>Mayor Crecimiento</h3>
+                            <p id="top-region-value">-</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon users-icon" style="font-size: 1.5rem;">📍</div>
+                        <div class="card-info">
+                            <h3>Mejor Sucursal 2012</h3>
+                            <p id="top-sucursal-value">Cargando...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="charts-container">
+                    <div class="chart-card">
+                        <h3>🏙️ Ingresos Totales por Ciudad</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="cityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>🌎 Distribución de Ventas por Región</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="regionChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
