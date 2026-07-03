@@ -411,30 +411,3 @@ function initCharts() {
         }
     });
 }
-
-// 3. Navbar Tab Switching Logic
-document.addEventListener('DOMContentLoaded', () => {
-    const navLinks = document.querySelectorAll('.nav-links a[data-target]');
-    const sections = document.querySelectorAll('.dashboard-section');
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-
-            // Remove active class from all nav items
-            document.querySelectorAll('.nav-links li').forEach(li => li.classList.remove('active'));
-
-            // Add active class to the clicked one
-            e.target.parentElement.classList.add('active');
-
-            // Hide all sections
-            sections.forEach(sec => sec.style.display = 'none');
-
-            // Show target section
-            const targetId = e.target.getAttribute('data-target');
-            if (targetId) {
-                document.getElementById(targetId).style.display = 'block';
-            }
-        });
-    });
-});

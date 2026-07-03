@@ -9,23 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=5">
 </head>
 
 <body>
     <div class="dashboard-container">
-        <!-- Sidebar Navigation -->
-        <nav class="sidebar">
+        <!-- Page Header -->
+        <header class="site-header">
             <div class="logo">
                 <h2>Minorista<span>Tec</span></h2>
             </div>
-            <ul class="nav-links">
-                <li class="active"><a href="#" data-target="section-resumen">Resumen</a></li>
-                <li><a href="#" data-target="section-productos">Productos</a></li>
-                <li><a href="#" data-target="section-geografia">Geografía</a></li>
-                <li><a href="#">Configuración</a></li>
-            </ul>
-        </nav>
+        </header>
 
         <!-- Main Content -->
         <main class="main-content">
@@ -36,7 +30,7 @@
                 </header>
 
                 <!-- Key Metrics Cards -->
-                <section class="kpi-cards" style="margin-bottom: 2rem;">
+                <section class="kpi-cards">
                     <div class="card">
                         <div class="card-icon revenue-icon" style="font-size: 1.5rem;">💰</div>
                         <div class="card-info">
@@ -78,13 +72,13 @@
             </div>
 
             <!-- Products Section -->
-            <div id="section-productos" class="dashboard-section" style="display: none;">
+            <div id="section-productos" class="dashboard-section">
                 <header>
                     <h1>Productos</h1>
                     <p>Análisis de rendimiento de inventario y proveedores.</p>
                 </header>
 
-                <section class="kpi-cards" style="margin-bottom: 2rem;">
+                <section class="kpi-cards">
                     <div class="card">
                         <div class="card-icon revenue-icon" style="font-size: 1.5rem;">📦</div>
                         <div class="card-info">
@@ -118,13 +112,13 @@
             </div>
 
             <!-- Geography Section -->
-            <div id="section-geografia" class="dashboard-section" style="display: none;">
+            <div id="section-geografia" class="dashboard-section">
                 <header>
                     <h1>Geografía</h1>
                     <p>Análisis de ventas por ubicación.</p>
                 </header>
 
-                <section class="kpi-cards" style="margin-bottom: 2rem;">
+                <section class="kpi-cards">
                     <div class="card">
                         <div class="card-icon revenue-icon" style="font-size: 1.5rem;">🚀</div>
                         <div class="card-info">
@@ -160,7 +154,7 @@
     </div>
 
     <!-- App Logic -->
-    <script src="app.js"></script>
+    <script src="app.js?v=5"></script>
 </body>
 
 </html>
